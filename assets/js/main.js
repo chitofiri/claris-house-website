@@ -229,6 +229,13 @@
     document.querySelectorAll("[data-open-comfort]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
+        const drawer = document.getElementById("mobileDrawer");
+        const backdrop = document.getElementById("mobileBackdrop");
+        if (drawer && drawer.classList.contains("open")) {
+          drawer.classList.remove("open");
+          if (backdrop) backdrop.classList.remove("open");
+          document.body.style.overflow = "";
+        }
         openPanel(true);
       });
     });
