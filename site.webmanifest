@@ -1,0 +1,16 @@
+{
+  "name": "Clarus House Family Support",
+  "short_name": "Clarus House",
+  "description": "Safe family time centre, parenting programmes, and neurodiverse family support in Kettering, Northamptonshire.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#152836",
+  "icons": [
+    {
+      "src": "assets/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

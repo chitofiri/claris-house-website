@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <style>
+    @keyframes tailWag { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(12deg); } }
+    @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes earBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .tail { transform-box: fill-box; transform-origin: 15% 80%; animation: tailWag 2.8s infinite ease-in-out; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.8s infinite ease-in-out; }
+    .ears { animation: earBob 3.2s infinite ease-in-out; }
+  </style>
+  <rect width="220" height="220" rx="110" fill="#EDF4FB"/>
+  <circle cx="110" cy="110" r="92" fill="#FFF7E2" opacity="0.85"/>
+  <!-- Fluffy wagging tail -->
+  <g class="tail">
+    <path d="M138 172C168 172 192 145 184 118C178 102 156 106 146 128C139 144 132 162 138 172Z" fill="#D96B3B"/>
+    <path d="M174 114C181 114 186 122 184 132C176 132 168 126 168 119C168 115 171 114 174 114Z" fill="#FFFFFF"/>
+  </g>
+  <!-- Body -->
+  <ellipse cx="106" cy="166" rx="40" ry="36" fill="#D96B3B"/>
+  <ellipse cx="106" cy="168" rx="22" ry="26" fill="#FFF8F0"/>
+  <!-- Ears -->
+  <g class="ears">
+    <path d="M62 84L58 38L94 64Z" fill="#D96B3B"/>
+    <path d="M66 76L64 49L86 66Z" fill="#FFD8BE"/>
+    <path d="M150 84L154 38L118 64Z" fill="#D96B3B"/>
+    <path d="M146 76L148 49L126 66Z" fill="#FFD8BE"/>
+  </g>
+  <!-- Fox head -->
+  <path d="M60 98C60 72 80 58 106 58C132 58 152 72 152 98C152 122 128 136 106 136C84 136 60 122 60 98Z" fill="#E67A4B"/>
+  <!-- White cheeks -->
+  <path d="M60 102C72 98 92 106 106 136C80 134 62 120 60 102Z" fill="#FFFFFF"/>
+  <path d="M152 102C140 98 120 106 106 136C132 134 150 120 152 102Z" fill="#FFFFFF"/>
+  <!-- Eyes & Nose -->
+  <circle class="eye" cx="89" cy="92" r="5.2" fill="#10253F"/>
+  <circle class="eye" cx="123" cy="92" r="5.2" fill="#10253F"/>
+  <circle cx="91" cy="90" r="1.8" fill="#FFFFFF"/>
+  <circle cx="125" cy="90" r="1.8" fill="#FFFFFF"/>
+  <circle cx="106" cy="112" r="6" fill="#10253F"/>
+  <path d="M99 120C103 124 109 124 113 120" stroke="#10253F" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Tiny gold heart badge -->
+  <path d="M106 154C106 154 96 147 96 141C96 137 100 135 103 137C104.5 138 106 140 106 140C106 140 107.5 138 109 137C112 135 116 137 116 141C116 147 106 154 106 154Z" fill="#E8AA2A"/>
+</svg>

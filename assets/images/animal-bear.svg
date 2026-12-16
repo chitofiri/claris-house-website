@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <style>
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+    @keyframes wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.12); } }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite ease-in-out; }
+    .paw { transform-box: fill-box; transform-origin: 80% 80%; animation: wave 2.4s infinite ease-in-out; }
+    .star { transform-box: fill-box; transform-origin: center; animation: twinkle 3s infinite ease-in-out; }
+  </style>
+  <rect width="220" height="220" rx="110" fill="#FFF6DE"/>
+  <circle cx="110" cy="110" r="96" fill="#EDF4FB" opacity="0.7"/>
+  <!-- Sparkle stars -->
+  <path class="star" d="M44 54L47 61L54 64L47 67L44 74L41 67L34 64L41 61Z" fill="#E8AA2A"/>
+  <path class="star" style="animation-delay:1.2s" d="M174 48L176.5 53.5L182 56L176.5 58.5L174 64L171.5 58.5L166 56L171.5 53.5Z" fill="#00549E" opacity="0.65"/>
+  <!-- Waving left paw -->
+  <g class="paw">
+    <ellipse cx="55" cy="128" rx="15" ry="22" transform="rotate(-24 55 128)" fill="#C68853"/>
+    <circle cx="51" cy="118" r="6" fill="#F2D1AE"/>
+  </g>
+  <!-- Body -->
+  <ellipse cx="110" cy="166" rx="46" ry="38" fill="#C68853"/>
+  <ellipse cx="110" cy="170" rx="28" ry="25" fill="#F2D1AE"/>
+  <!-- Clarus Blue scarf -->
+  <path d="M74 134C88 145 132 145 146 134C144 148 134 154 110 154C86 154 76 148 74 134Z" fill="#00549E"/>
+  <rect x="120" y="144" width="14" height="26" rx="6" fill="#00549E"/>
+  <rect x="120" y="159" width="14" height="5" fill="#E8AA2A"/>
+  <!-- Ears -->
+  <circle cx="72" cy="64" r="18" fill="#C68853"/>
+  <circle cx="72" cy="64" r="10" fill="#F2D1AE"/>
+  <circle cx="148" cy="64" r="18" fill="#C68853"/>
+  <circle cx="148" cy="64" r="10" fill="#F2D1AE"/>
+  <!-- Head -->
+  <circle cx="110" cy="96" r="44" fill="#D4955F"/>
+  <!-- Cheeks -->
+  <circle cx="80" cy="105" r="8" fill="#F3A683" opacity="0.55"/>
+  <circle cx="140" cy="105" r="8" fill="#F3A683" opacity="0.55"/>
+  <!-- Eyes -->
+  <circle class="eye" cx="93" cy="89" r="5.5" fill="#10253F"/>
+  <circle class="eye" cx="127" cy="89" r="5.5" fill="#10253F"/>
+  <circle cx="95" cy="87" r="1.8" fill="#FFFFFF"/>
+  <circle cx="129" cy="87" r="1.8" fill="#FFFFFF"/>
+  <!-- Snout & smile -->
+  <ellipse cx="110" cy="107" rx="18" ry="14" fill="#FAF0E1"/>
+  <ellipse cx="110" cy="101" rx="7" ry="5" fill="#10253F"/>
+  <path d="M103 111C106 115 114 115 117 111" stroke="#10253F" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Right resting paw -->
+  <ellipse cx="152" cy="156" rx="14" ry="18" transform="rotate(18 152 156)" fill="#C68853"/>
+</svg>

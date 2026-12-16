@@ -1,0 +1,914 @@
+/* ==========================================================================
+   Clarus House — Interactive UI, Pathway Finder, Modals, Accessibility & Forms
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "clarus_comfort_prefs_v1";
+
+  const SERVICE_DETAILS = {
+    "supervised-family-time": {
+      category: "Family Time Services",
+      image: "assets/images/supervised-play.jpg",
+      imageAlt: "Parent and child drawing together during supervised family time",
+      title: "Supervised Family Time – Safe Spaces, Stronger Bonds",
+      summary:
+        "Our service provides a safe, supportive, and neutral environment for supervised family time. Our goal is to help children maintain healthy, positive relationships with their loved ones while ensuring their emotional and physical well-being.",
+      bullets: [
+        "Delivered by trained, DBS-checked staff with compassion and professionalism",
+        "Suitable for court-ordered or parent-arranged sessions",
+        "Objective, factual observation notes available for court or care planning",
+        "Homely, child-friendly rooms open 7 days a week (9am – 7pm)"
+      ],
+      ctaText: "Refer for Supervised Family Time",
+      ctaHref: "referrals.html?service=Supervised%20Family%20Time"
+    },
+    "community-family-time": {
+      category: "Family Time Services",
+      image: "assets/images/community-walk.jpg",
+      imageAlt: "Family walking together along a green park pathway",
+      title: "Community Family Time – Spending Time in Everyday Places",
+      summary:
+        "Our Supervised Family Time in the Community service allows children to spend time with their loved ones in familiar public spaces—such as parks, cafés, or activity centres—while still receiving the support and oversight of our trained staff.",
+      bullets: [
+        "Helps families create natural, shared experiences outside a contact room",
+        "Trained worker oversight ensures safety, structure, and child wellbeing",
+        "Flexible scheduling across Kettering, Northamptonshire, and agreed locations",
+        "Accurate session records maintained for professionals and courts"
+      ],
+      ctaText: "Refer for Community Family Time",
+      ctaHref: "referrals.html?service=Community%20Family%20Time"
+    },
+    "supported-family-time": {
+      category: "Family Time Services",
+      image: "assets/images/supported-play.jpg",
+      imageAlt: "Parent and child enjoying supported play together",
+      title: "Supported Family Time – Building Confidence in Family Time",
+      summary:
+        "A welcoming and child-focused space where children spend time with their loved ones in a safe and neutral environment, with staff on hand to provide reassurance when needed while encouraging families to manage their own interactions naturally.",
+      bullets: [
+        "Encourages confidence and natural parent-child interaction",
+        "Staff nearby for gentle reassurance rather than continuous one-to-one observation",
+        "Neutral, calm, child-centred rooms with age-appropriate toys and activities",
+        "Supports progression towards independent arrangements where safe"
+      ],
+      ctaText: "Enquire About Supported Family Time",
+      ctaHref: "referrals.html?service=Supported%20Family%20Time"
+    },
+    "hospital-family-time": {
+      category: "Family Time Services",
+      image: "assets/images/hospital-care.jpg",
+      imageAlt: "Caring hand-holding support during a hospital family visit",
+      title: "Hospital Family Time",
+      summary:
+        "Dedicated, supervised family time within hospital settings when safeguarding or support arrangements are required, ensuring every visit is calm, safe, and tailored to the child’s medical and emotional needs.",
+      bullets: [
+        "Close coordination with hospital staff, local authorities, and families",
+        "Delivered by experienced, non-judgemental family workers",
+        "Sensitive to clinical routines, privacy, and emotional wellbeing",
+        "Clear factual documentation where required"
+      ],
+      ctaText: "Arrange Hospital Family Time",
+      ctaHref: "referrals.html?service=Hospital%20Family%20Time"
+    },
+    "transportation-services": {
+      category: "Family Time Services",
+      image: "assets/images/transport-journey.jpg",
+      imageAlt: "Child looking peacefully out of a car window during safe transport",
+      title: "Transportation Services",
+      summary:
+        "Safe, reliable door-to-door transportation to and from family time sessions and agreed community locations, carried out by experienced, DBS-checked family workers.",
+      bullets: [
+        "Removes travel barriers and prevents unnecessary conflict during handovers",
+        "Calm, child-focused approach so every child feels settled and safe",
+        "Accurate journey and handover observations recorded for court or local authority",
+        "Available 7 days a week between 9am and 7pm"
+      ],
+      ctaText: "Book Transportation Support",
+      ctaHref: "referrals.html?service=Transportation%20Services"
+    },
+    "supported-handover": {
+      category: "Family Time Services",
+      image: "assets/images/homely-room.jpg",
+      imageAlt: "Calm, neutral Clarus House room for stress-free handovers",
+      title: "Supported Handover – Safe and Stress-Free Transitions",
+      summary:
+        "A safe, neutral, and structured way for children to move between parents or caregivers when direct contact between adults is not appropriate or safe—with minimal stress and zero direct adult interaction.",
+      bullets: [
+        "Staggered arrival and departure in a calm, neutral setting",
+        "Trained staff facilitate smooth, conflict-free child transitions",
+        "Supports both court-ordered and mutually agreed arrangements",
+        "Promotes consistency and emotional safety for children"
+      ],
+      ctaText: "Refer for Supported Handover",
+      ctaHref: "referrals.html?service=Supported%20Handover"
+    },
+    "virtual-family-time": {
+      category: "Family Time Services",
+      image: "assets/images/virtual-call.jpg",
+      imageAlt: "Laptop setup for supported virtual family time sessions",
+      title: "Virtual Family Time – Staying Connected Wherever You Are",
+      summary:
+        "Meaningful online family time via secure platforms when distance, health concerns, or interim safeguarding arrangements prevent in-person meetings.",
+      bullets: [
+        "Actively supported by a Clarus House worker to keep interactions positive",
+        "Safe, moderated, and focused on the child’s engagement and comfort",
+        "Flexible scheduling across evenings and weekends (9am – 7pm)",
+        "Helps preserve continuity of relationships across distances"
+      ],
+      ctaText: "Schedule Virtual Contact",
+      ctaHref: "referrals.html?service=Virtual%20Family%20Time"
+    },
+    "indirect-family-time": {
+      category: "Family Time Services",
+      image: "assets/images/indirect-letters.jpg",
+      imageAlt: "Children crafting family keepsake cards together at a wooden table",
+      title: "Indirect Family Time Services",
+      summary:
+        "When direct face-to-face contact is not yet appropriate or possible, we facilitate and review letters, cards, photographs, gifts, and pre-approved digital updates.",
+      bullets: [
+        "All exchanges sensitively reviewed to ensure age-appropriateness",
+        "Aligned strictly with court orders and local authority care plans",
+        "Clear, reliable records maintained for every item exchanged",
+        "Farewell / Wish You Well keepsake sessions also available"
+      ],
+      ctaText: "Enquire About Indirect Contact",
+      ctaHref: "referrals.html?service=Indirect%20Family%20Time"
+    },
+    "parenting-programmes": {
+      category: "Parenting Programmes & Capacity Building",
+      image: "assets/images/reading-together.jpg",
+      imageAlt: "Mother and child reading together on a cosy carpet",
+      title: "Structured Parenting Programmes & Bespoke Capacity Building",
+      summary:
+        "Tailored programmes empowering parents to address safeguarding risks, strengthen parenting capacity, and provide clear, factual progress reports to the court, local authorities, and CAFCASS.",
+      bullets: [
+        "Core courses: Freedom Programme Training, Triple P Programme Training, Parent Independent Living Programme, Parent Skills Observations & Classes, and Parenting Outreach",
+        "Tailor-made to address alcohol & substance misuse, domestic abuse, mental health, and safeguarding concerns",
+        "Adapted for neurodiverse parents (autism, ADHD, dyslexia, and sensory needs)",
+        "Factual completion & progress reports evidencing meaningful engagement for court"
+      ],
+      ctaText: "Refer for a Parenting Programme",
+      ctaHref: "referrals.html?service=Parenting%20Programmes"
+    },
+    "neurodiversity-support": {
+      category: "Inclusive & Accessible Practice",
+      image: "assets/images/neurodiversity-art.jpg",
+      imageAlt: "Calm creative activity supporting neurodiverse parents and children",
+      title: "Supporting Neurodiverse Parents",
+      summary:
+        "We adapt our environment, communication, and pace for parents with autism, ADHD, dyslexia, and other neurodevelopmental differences so every parent feels respected, understood, and confident.",
+      bullets: [
+        "Sensory-considerate rooms with calm lighting and clear predictable structure",
+        "Visual, step-by-step communication tailored to individual learning styles",
+        "Flexible pacing across family time, observations, and parenting programmes",
+        "Non-judgemental workers focused on highlighting strengths and practical strategies"
+      ],
+      ctaText: "Discuss Reasonable Adjustments",
+      ctaHref: "contact.html"
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     1. Comfort & Accessibility Preferences
+     ------------------------------------------------------------------------ */
+  function loadComfortPrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      applyComfortPrefs(saved);
+    } catch (_) {}
+  }
+
+  function applyComfortPrefs(prefs) {
+    const root = document.documentElement;
+    const map = {
+      calm: "comfort-calm",
+      dyslexia: "comfort-dyslexia",
+      warm: "comfort-warm",
+      contrast: "comfort-contrast"
+    };
+    Object.keys(map).forEach((key) => {
+      const active = Boolean(prefs[key]);
+      root.classList.toggle(map[key], active);
+      const btn = document.querySelector(`[data-comfort-toggle="${key}"]`);
+      if (btn) btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function saveComfortPref(key, value) {
+    let prefs = {};
+    try {
+      prefs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (_) {
+      prefs = {};
+    }
+    prefs[key] = value;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    } catch (_) {}
+    applyComfortPrefs(prefs);
+  }
+
+  function initComfortPanel() {
+    loadComfortPrefs();
+    const toggleBtn = document.getElementById("comfortMenuBtn");
+    const panel = document.getElementById("comfortPanel");
+    if (!toggleBtn || !panel) return;
+
+    function openPanel(show) {
+      panel.classList.toggle("open", show);
+      toggleBtn.setAttribute("aria-expanded", String(show));
+    }
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openPanel(!panel.classList.contains("open"));
+    });
+
+    document.querySelectorAll("[data-open-comfort]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openPanel(true);
+      });
+    });
+
+    panel.querySelectorAll("[data-comfort-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-comfort-toggle");
+        const nextVal = btn.getAttribute("aria-pressed") !== "true";
+        saveComfortPref(key, nextVal);
+      });
+    });
+
+    const resetBtn = document.getElementById("comfortResetBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        applyComfortPrefs({});
+        showToast("Comfort settings reset to default.");
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (panel.classList.contains("open") && !panel.contains(e.target) && e.target !== toggleBtn) {
+        openPanel(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Dynamic Header (Scroll Progress + Compact Mode + Live Hours) & Drawer
+     ------------------------------------------------------------------------ */
+  function initHeaderAndDrawer() {
+    const header = document.querySelector(".site-header");
+    const progressEl = document.getElementById("headerProgress");
+    if (header) {
+      const onScroll = () => {
+        header.classList.toggle("scrolled", window.scrollY > 24);
+        if (progressEl) {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+          progressEl.style.width = `${pct.toFixed(1)}%`;
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
+    // Live Opening Hours indicator (Open 7 Days, 9am - 7pm)
+    const hour = new Date().getHours();
+    const isOpenNow = hour >= 9 && hour < 19;
+    const statusText = isOpenNow
+      ? "Open Now • Until 7:00pm Today (Mon–Sun)"
+      : "Open 7 Days a Week • 9:00am – 7:00pm";
+    document.querySelectorAll("[data-live-status]").forEach((el) => {
+      el.textContent = statusText;
+    });
+
+    // Dynamic footer year
+    const yearStr = String(new Date().getFullYear());
+    document.querySelectorAll("[data-current-year]").forEach((el) => {
+      el.textContent = yearStr;
+    });
+
+    const openBtn = document.getElementById("mobileMenuOpen");
+    const closeBtn = document.getElementById("mobileMenuClose");
+    const drawer = document.getElementById("mobileDrawer");
+    const backdrop = document.getElementById("mobileBackdrop");
+    if (!openBtn || !drawer || !backdrop) return;
+
+    const setOpen = (open) => {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    openBtn.addEventListener("click", () => setOpen(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+    backdrop.addEventListener("click", () => setOpen(false));
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        closeDetailModal();
+        const blogModal = document.getElementById("blogModal");
+        if (blogModal && blogModal.classList.contains("open")) {
+          blogModal.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Hero Carousel
+     ------------------------------------------------------------------------ */
+  function initHeroCarousel() {
+    const hero = document.querySelector("[data-hero-carousel]");
+    if (!hero) return;
+
+    const slidesData = [
+      {
+        badge: "Open 7 Days a Week • 9am – 7pm • Kettering, Northamptonshire",
+        title: "Where Children Come First",
+        text: "Working with children and families to build a stronger foundation in a safe, homely, and welcoming environment.",
+        bgIndex: 0
+      },
+      {
+        badge: "Tailored Parenting & Capacity Building",
+        title: "Empowering Parents, Evidencing Progress",
+        text: "Structured programmes—Freedom, Triple P, Independent Living & bespoke outreach—adapted for neurodiverse needs with clear court-ready progress reports.",
+        bgIndex: 1
+      },
+      {
+        badge: "Working with Local Authorities, CAFCASS & Families",
+        title: "Helping Families Rebuild Stronger Connections",
+        text: "From supervised and community family time to supported handovers and safe transportation, every child’s wellbeing remains our top priority.",
+        bgIndex: 2
+      }
+    ];
+
+    const bgEls = hero.querySelectorAll(".hero-slide-bg");
+    const dots = hero.querySelectorAll(".hero-dot");
+    const badgeEl = hero.querySelector("[data-hero-badge]");
+    const titleEl = hero.querySelector("[data-hero-title]");
+    const textEl = hero.querySelector("[data-hero-text]");
+    const prevBtn = hero.querySelector("[data-hero-prev]");
+    const nextBtn = hero.querySelector("[data-hero-next]");
+
+    let current = 0;
+    let timer = null;
+
+    function renderSlide(idx) {
+      current = (idx + slidesData.length) % slidesData.length;
+      const item = slidesData[current];
+      bgEls.forEach((bg, i) => bg.classList.toggle("active", i === item.bgIndex));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === current);
+        dot.setAttribute("aria-current", i === current ? "true" : "false");
+      });
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (titleEl) {
+        titleEl.textContent = item.title;
+        titleEl.classList.remove("hero-text-animate");
+        void titleEl.offsetWidth;
+        titleEl.classList.add("hero-text-animate");
+      }
+      if (textEl) {
+        textEl.textContent = item.text;
+        textEl.classList.remove("hero-text-animate");
+        void textEl.offsetWidth;
+        textEl.classList.add("hero-text-animate");
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (document.documentElement.classList.contains("comfort-calm")) return;
+      timer = setInterval(() => renderSlide(current + 1), 6500);
+    }
+
+    function stopAuto() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        renderSlide(i);
+        startAuto();
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        renderSlide(current - 1);
+        startAuto();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        renderSlide(current + 1);
+        startAuto();
+      });
+    }
+
+    hero.addEventListener("mouseenter", stopAuto);
+    hero.addEventListener("mouseleave", startAuto);
+    renderSlide(0);
+    startAuto();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Interactive Pathway Finder Wizard
+     ------------------------------------------------------------------------ */
+  function initPathwayFinder() {
+    const finder = document.getElementById("pathwayFinder");
+    if (!finder) return;
+
+    let selectedRole = "parent";
+    let selectedNeed = "family-time";
+
+    const recommendations = {
+      "parent:family-time": {
+        title: "Safe, Homely Family Time Sessions",
+        desc: "Whether court-ordered or mutually agreed, we offer Supervised, Supported, Community, and Virtual Family Time in a welcoming, neutral environment 7 days a week.",
+        tags: ["Supervised Family Time", "Supported Family Time", "Supported Handover"],
+        refType: "private",
+        service: "Supervised Family Time",
+        cta: "Start Private Referral"
+      },
+      "parent:programmes": {
+        title: "Empowering Parenting Programmes",
+        desc: "Join Freedom Programme Training, Triple P, Parent Independent Living, or tailored 1-to-1 capacity building—with clear factual reports to evidence your progress.",
+        tags: ["Freedom Programme", "Triple P Training", "Progress Reporting"],
+        refType: "private",
+        service: "Parenting Programmes",
+        cta: "Enquire About Programmes"
+      },
+      "parent:neurodiverse": {
+        title: "Neurodiverse-Friendly Support & Pacing",
+        desc: "We adapt our rooms, sensory environment, communication, and session pace for parents with autism, ADHD, or dyslexia so you can show your parenting strengths comfortably.",
+        tags: ["Sensory-Considerate", "Tailored Communication", "Non-Judgemental"],
+        refType: "private",
+        service: "Neurodiverse Support",
+        cta: "Request Adapted Support"
+      },
+      "parent:logistics": {
+        title: "Stress-Free Handovers & Transportation",
+        desc: "Our DBS-checked family workers provide Supported Handovers (with zero adult contact) and door-to-door transportation so children feel calm and settled.",
+        tags: ["Supported Handover", "Door-to-Door Transport", "Conflict-Free"],
+        refType: "private",
+        service: "Supported Handover",
+        cta: "Arrange Handover / Transport"
+      },
+      "professional:family-time": {
+        title: "Court-Ready Family Time & Objective Reporting",
+        desc: "We partner with Social Workers, CAFCASS, and Solicitors to deliver supervised, community, hospital, and indirect family time with detailed, objective observation logs.",
+        tags: ["Objective Court Reports", "Looked-After Children", "7 Days 9am–7pm"],
+        refType: "la",
+        service: "Supervised Family Time",
+        cta: "Submit Local Authority Referral"
+      },
+      "professional:programmes": {
+        title: "Risk-Specific Capacity Building & Assessments",
+        desc: "Bespoke programmes addressing domestic abuse, alcohol/substance misuse, and mental health, paired with Parent Skills Observations and factual court progress reports.",
+        tags: ["CAFCASS & Court Ready", "Parent Skills Observations", "Bespoke Risk Work"],
+        refType: "la",
+        service: "Parenting Programmes",
+        cta: "Refer for Capacity Building"
+      },
+      "professional:neurodiverse": {
+        title: "Accessible Assessments for Neurodiverse Parents",
+        desc: "Reasonable adjustments embedded across assessments, contact, and parenting courses so outcomes fairly reflect a parent’s capacity without sensory barriers.",
+        tags: ["Autism / ADHD / Dyslexia", "Reasonable Adjustments", "Factual Reporting"],
+        refType: "la",
+        service: "Neurodiverse Support",
+        cta: "Make Accessible Referral"
+      },
+      "professional:logistics": {
+        title: "DBS-Checked Transport & Monitored Handovers",
+        desc: "Reliable transport and supported handovers with accurate journey and handover observations recorded for care planning and court proceedings.",
+        tags: ["Journey Observations", "Safe Transitions", "Urgent Placements"],
+        refType: "la",
+        service: "Transportation Services",
+        cta: "Request Transport / Handover"
+      }
+    };
+
+    const roleChips = finder.querySelectorAll("[data-finder-role]");
+    const needChips = finder.querySelectorAll("[data-finder-need]");
+    const titleEl = document.getElementById("finderTitle");
+    const descEl = document.getElementById("finderDesc");
+    const tagsEl = document.getElementById("finderTags");
+    const ctaEl = document.getElementById("finderCta");
+
+    function updateFinder() {
+      const key = `${selectedRole}:${selectedNeed}`;
+      const rec = recommendations[key] || recommendations["parent:family-time"];
+      if (titleEl) titleEl.textContent = rec.title;
+      if (descEl) descEl.textContent = rec.desc;
+      if (tagsEl) {
+        tagsEl.innerHTML = rec.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("");
+      }
+      if (ctaEl) {
+        ctaEl.textContent = rec.cta;
+        ctaEl.href = `referrals.html?type=${encodeURIComponent(rec.refType)}&service=${encodeURIComponent(rec.service)}`;
+      }
+    }
+
+    roleChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        selectedRole = chip.getAttribute("data-finder-role");
+        roleChips.forEach((c) => c.classList.toggle("active", c === chip));
+        updateFinder();
+      });
+    });
+
+    needChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        selectedNeed = chip.getAttribute("data-finder-need");
+        needChips.forEach((c) => c.classList.toggle("active", c === chip));
+        updateFinder();
+      });
+    });
+
+    updateFinder();
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Service Filter Tabs & Interactive Detail Modal
+     ------------------------------------------------------------------------ */
+  function initServiceFilters() {
+    const filterButtons = document.querySelectorAll("[data-service-filter]");
+    const cards = document.querySelectorAll("[data-service-category]");
+    if (!filterButtons.length || !cards.length) return;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-service-filter");
+        filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-service-category");
+          const show = filter === "all" || cat.split(",").includes(filter);
+          card.classList.toggle("hidden-card", !show);
+        });
+      });
+    });
+  }
+
+  function openDetailModal(detailKey) {
+    const modal = document.getElementById("detailModal");
+    const data = SERVICE_DETAILS[detailKey];
+    if (!modal || !data) return;
+
+    const dialog = modal.querySelector(".modal-dialog");
+    const modalImg = document.getElementById("modalImage");
+    if (modalImg && data.image) {
+      modalImg.src = data.image;
+      modalImg.alt = data.imageAlt || data.title;
+      modalImg.style.display = "block";
+    }
+    document.getElementById("modalCategory").textContent = data.category;
+    document.getElementById("modalTitle").textContent = data.title;
+    document.getElementById("modalSummary").textContent = data.summary;
+    document.getElementById("modalList").innerHTML = data.bullets
+      .map(
+        (b) =>
+          `<li class="modal-bullet-item">
+            <span class="modal-bullet-check" aria-hidden="true">✓</span>
+            <span>${b}</span>
+          </li>`
+      )
+      .join("");
+    const cta = document.getElementById("modalCta");
+    cta.textContent = data.ctaText;
+    cta.href = data.ctaHref;
+
+    modal.classList.add("open");
+    if (dialog) dialog.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDetailModal() {
+    const modal = document.getElementById("detailModal");
+    if (modal && modal.classList.contains("open")) {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+  }
+
+  function initModals() {
+    document.querySelectorAll("[data-open-service]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openDetailModal(btn.getAttribute("data-open-service"));
+      });
+    });
+
+    const modal = document.getElementById("detailModal");
+    if (!modal) return;
+    const closeBtn = modal.querySelector("[data-modal-close]");
+    if (closeBtn) closeBtn.addEventListener("click", closeDetailModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeDetailModal();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Accordions, Referral Switcher & Forms
+     ------------------------------------------------------------------------ */
+  function initAccordions() {
+    document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const item = trigger.closest(".accordion-item");
+        const isOpen = item.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+  }
+
+  function initReferralTabs() {
+    const tabBtns = document.querySelectorAll("[data-ref-tab]");
+    const panels = document.querySelectorAll("[data-ref-panel]");
+    if (!tabBtns.length || !panels.length) return;
+
+    function selectTab(type) {
+      tabBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-ref-tab") === type));
+      panels.forEach((p) => {
+        const show = p.getAttribute("data-ref-panel") === type;
+        p.style.display = show ? "block" : "none";
+      });
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => selectTab(btn.getAttribute("data-ref-tab")));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const typeParam = params.get("type");
+    const serviceParam = params.get("service");
+    if (typeParam === "la" || typeParam === "private") {
+      selectTab(typeParam);
+    }
+    if (serviceParam) {
+      document.querySelectorAll('select[name="service"]').forEach((sel) => {
+        for (const opt of sel.options) {
+          if (opt.value.toLowerCase().includes(serviceParam.toLowerCase()) || opt.text.toLowerCase().includes(serviceParam.toLowerCase())) {
+            sel.value = opt.value;
+            break;
+          }
+        }
+      });
+    }
+  }
+
+  function initForms() {
+    document.querySelectorAll("form[data-clarus-form]").forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        const formData = new FormData(form);
+        const name = formData.get("name") || formData.get("referrer_name") || "there";
+        const kind = form.getAttribute("data-clarus-form");
+        const statusBox = form.querySelector(".form-status");
+
+        const subject = encodeURIComponent(
+          kind === "referral"
+            ? `Clarus House Referral Enquiry from ${name}`
+            : `Clarus House Website Enquiry from ${name}`
+        );
+        const lines = [];
+        formData.forEach((val, key) => {
+          if (String(val).trim()) lines.push(`${key}: ${val}`);
+        });
+        const mailtoLink = `mailto:family@clarushouse.co.uk?subject=${subject}&body=${encodeURIComponent(lines.join("\n"))}`;
+
+        if (statusBox) {
+          statusBox.innerHTML = `
+            <strong>Thank you, ${escapeHtml(String(name))}.</strong> Your details are ready to send securely to our Kettering team.
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-blue btn-sm" href="${mailtoLink}">Open in Email App (family@clarushouse.co.uk)</a>
+              <a class="btn btn-outline btn-sm" href="tel:01536648600">Call 01536 648 600</a>
+            </div>
+          `;
+          statusBox.classList.add("show");
+        }
+        showToast("Enquiry prepared! You can send directly via email or call 01536 648 600.");
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Blog Filter & Reader Modal
+     ------------------------------------------------------------------------ */
+  function initBlogReader() {
+    const blogModal = document.getElementById("blogModal");
+    const filterBtns = document.querySelectorAll("[data-blog-filter]");
+    const blogCards = document.querySelectorAll("[data-blog-cat]");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.getAttribute("data-blog-filter");
+        filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        blogCards.forEach((card) => {
+          const match = cat === "all" || card.getAttribute("data-blog-cat") === cat;
+          card.style.display = match ? "" : "none";
+        });
+      });
+    });
+
+    if (!blogModal) return;
+    document.querySelectorAll("[data-read-article]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const articleEl = btn.closest("article");
+        if (!articleEl) return;
+        const title = articleEl.getAttribute("data-article-title") || articleEl.querySelector("h3")?.textContent || "";
+        const cat = articleEl.getAttribute("data-article-cat") || "Clarus House Guide";
+        const body = articleEl.getAttribute("data-article-body") || "";
+        document.getElementById("blogModalCat").textContent = cat;
+        document.getElementById("blogModalTitle").textContent = title;
+        document.getElementById("blogModalBody").innerHTML = body;
+        blogModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    const closeBtn = blogModal.querySelector("[data-blog-close]");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        blogModal.classList.remove("open");
+        document.body.style.overflow = "";
+      });
+    }
+    blogModal.addEventListener("click", (e) => {
+      if (e.target === blogModal) {
+        blogModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Copy to Clipboard, Animated Animal Friends & Scroll To Top
+     ------------------------------------------------------------------------ */
+  function initAnimalFriends() {
+    const cards = document.querySelectorAll("[data-animal-card]");
+    const speechEl = document.getElementById("kidsAnimalSpeech");
+    if (cards.length && speechEl) {
+      cards.forEach((card) => {
+        const activate = () => {
+          cards.forEach((c) => c.classList.toggle("active", c === card));
+          speechEl.textContent = card.getAttribute("data-animal-msg") || "";
+        };
+        card.addEventListener("click", activate);
+        card.addEventListener("mouseenter", activate);
+      });
+    }
+
+    const footerBtns = document.querySelectorAll("[data-footer-animal]");
+    const footerQuote = document.getElementById("footerAnimalQuote");
+    if (footerBtns.length && footerQuote) {
+      footerBtns.forEach((btn) => {
+        const activate = () => {
+          footerBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          footerQuote.textContent = btn.getAttribute("data-footer-msg") || "";
+        };
+        btn.addEventListener("click", activate);
+        btn.addEventListener("mouseenter", activate);
+      });
+    }
+  }
+
+  function initCopyAndScroll() {
+    document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const text = btn.getAttribute("data-copy-text");
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).then(() => showToast(`Copied: ${text}`));
+        }
+      });
+    });
+
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    if (scrollBtn) {
+      scrollBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  }
+
+  function showToast(msg) {
+    let toast = document.getElementById("clarusToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "clarusToast";
+      toast.className = "toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove("show"), 3600);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Dynamic Scroll-Reveal & Number Highlights (Fun, Smooth, Accessible)
+     ------------------------------------------------------------------------ */
+  function initScrollAnimations() {
+    if (
+      document.documentElement.classList.contains("comfort-calm") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      return;
+    }
+
+    const targets = document.querySelectorAll(
+      ".service-card, .blog-card, .animal-card, .fact-item, .split-layout > div, .finder-box, .contact-gold-card, .accordion-item"
+    );
+    if (!targets.length) return;
+
+    targets.forEach((el, idx) => {
+      el.classList.add("reveal-ready");
+      el.style.transitionDelay = `${(idx % 4) * 70}ms`;
+    });
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+
+    // Gentle count-up for facts-bar numbers
+    const factsBar = document.querySelector(".facts-bar");
+    if (factsBar) {
+      const factObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            factsBar.querySelectorAll(".fact-number").forEach((numEl) => {
+              const raw = numEl.textContent.trim();
+              const match = raw.match(/^(\d+)(.*)$/);
+              if (!match) return;
+              const target = parseInt(match[1], 10);
+              const suffix = match[2];
+              const start = performance.now();
+              const duration = 850;
+              function step(now) {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                numEl.textContent = `${Math.max(1, Math.round(target * eased))}${suffix}`;
+                if (p < 1) requestAnimationFrame(step);
+                else numEl.textContent = raw;
+              }
+              requestAnimationFrame(step);
+            });
+            obs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.35 }
+      );
+      factObs.observe(factsBar);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initComfortPanel();
+    initHeaderAndDrawer();
+    initHeroCarousel();
+    initPathwayFinder();
+    initServiceFilters();
+    initModals();
+    initAccordions();
+    initReferralTabs();
+    initForms();
+    initBlogReader();
+    initAnimalFriends();
+    initCopyAndScroll();
+    initScrollAnimations();
+  });
+})();

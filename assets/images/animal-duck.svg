@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <style>
+    @keyframes bobDuck { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes ripple { 0%, 100% { transform: scaleX(1); opacity: 0.55; } 50% { transform: scaleX(1.12); opacity: 0.9; } }
+    @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    .duck { animation: bobDuck 2.8s infinite ease-in-out; }
+    .water { transform-box: fill-box; transform-origin: center; animation: ripple 2.8s infinite ease-in-out; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.3s infinite ease-in-out; }
+  </style>
+  <rect width="220" height="220" rx="110" fill="#EDF4FB"/>
+  <!-- Pond water -->
+  <path d="M24 156C56 144 164 144 196 156C184 194 150 212 110 212C70 212 36 194 24 156Z" fill="#CFE5FA"/>
+  <ellipse class="water" cx="110" cy="176" rx="58" ry="8" fill="#FFFFFF" opacity="0.6"/>
+  <!-- Cheerful duckling -->
+  <g class="duck">
+    <ellipse cx="112" cy="144" rx="42" ry="30" fill="#F5C344"/>
+    <ellipse cx="104" cy="146" rx="22" ry="15" transform="rotate(-10 104 146)" fill="#E8AA2A"/>
+    <!-- Tuft & Head -->
+    <path d="M96 64C98 52 108 50 110 60C114 52 122 56 116 66" stroke="#E8AA2A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="104" cy="96" r="32" fill="#F5C344"/>
+    <!-- Rosy cheek -->
+    <circle cx="120" cy="105" r="7" fill="#F3A683" opacity="0.6"/>
+    <!-- Eye -->
+    <circle class="eye" cx="96" cy="91" r="5" fill="#10253F"/>
+    <circle cx="97.5" cy="89" r="1.7" fill="#FFFFFF"/>
+    <!-- Coral beak -->
+    <path d="M62 96C62 90 76 89 82 95C82 101 66 104 62 96Z" fill="#D96B3B"/>
+  </g>
+</svg>

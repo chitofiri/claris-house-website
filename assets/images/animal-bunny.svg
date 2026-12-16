@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <style>
+    @keyframes earLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+    @keyframes earRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
+    @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.1); } }
+    @keyframes floatStar { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-6px) rotate(8deg); } }
+    .earL { transform-box: fill-box; transform-origin: 70% 90%; animation: earLeft 3s infinite ease-in-out; }
+    .earR { transform-box: fill-box; transform-origin: 30% 90%; animation: earRight 3s infinite ease-in-out 0.4s; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite ease-in-out; }
+    .starHold { transform-box: fill-box; transform-origin: center; animation: floatStar 2.6s infinite ease-in-out; }
+  </style>
+  <rect width="220" height="220" rx="110" fill="#ECF6F2"/>
+  <circle cx="110" cy="110" r="90" fill="#FFFFFF" opacity="0.72"/>
+  <!-- Long bunny ears -->
+  <g class="earL">
+    <ellipse cx="86" cy="56" rx="14" ry="36" transform="rotate(-12 86 56)" fill="#F9EFE6" stroke="#DECBB8" stroke-width="2"/>
+    <ellipse cx="86" cy="58" rx="7" ry="24" transform="rotate(-12 86 58)" fill="#F7B7B2"/>
+  </g>
+  <g class="earR">
+    <ellipse cx="134" cy="56" rx="14" ry="36" transform="rotate(12 134 56)" fill="#F9EFE6" stroke="#DECBB8" stroke-width="2"/>
+    <ellipse cx="134" cy="58" rx="7" ry="24" transform="rotate(12 134 58)" fill="#F7B7B2"/>
+  </g>
+  <!-- Body -->
+  <ellipse cx="110" cy="168" rx="40" ry="34" fill="#F9EFE6" stroke="#DECBB8" stroke-width="2"/>
+  <!-- Blue sweater -->
+  <path d="M76 154C84 142 136 142 144 154L148 192C136 200 84 200 72 192L76 154Z" fill="#00549E"/>
+  <!-- Head -->
+  <ellipse cx="110" cy="110" rx="44" ry="38" fill="#FFF9F4" stroke="#DECBB8" stroke-width="2"/>
+  <!-- Rosy cheeks -->
+  <circle cx="80" cy="118" r="8" fill="#F7B7B2" opacity="0.6"/>
+  <circle cx="140" cy="118" r="8" fill="#F7B7B2" opacity="0.6"/>
+  <!-- Eyes & Nose -->
+  <circle class="eye" cx="93" cy="106" r="5" fill="#10253F"/>
+  <circle class="eye" cx="127" cy="106" r="5" fill="#10253F"/>
+  <circle cx="95" cy="104" r="1.7" fill="#FFFFFF"/>
+  <circle cx="129" cy="104" r="1.7" fill="#FFFFFF"/>
+  <ellipse cx="110" cy="115" rx="5.5" ry="4" fill="#EA8E89"/>
+  <path d="M103 122C106 126 114 126 117 122" stroke="#10253F" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Floating golden star friend -->
+  <path class="starHold" d="M166 130L170 140L181 141L173 148L175 159L166 153L157 159L159 148L151 141L162 140Z" fill="#E8AA2A"/>
+</svg>
