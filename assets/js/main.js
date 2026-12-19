@@ -34,7 +34,7 @@
       bullets: [
         "Helps families create natural, shared experiences outside a contact room",
         "Trained worker oversight ensures safety, structure, and child wellbeing",
-        "Flexible scheduling across Kettering, Northamptonshire, and agreed locations",
+        "Flexible scheduling across agreed locations in-county and out-of-county",
         "Accurate session records maintained for professionals and courts"
       ],
       ctaText: "Refer for Community Family Time",
@@ -121,52 +121,84 @@
       ctaHref: "referrals.html?service=Virtual%20Family%20Time"
     },
     "indirect-family-time": {
-      category: "Family Time Services",
+      category: "Indirect Services",
       image: "assets/images/indirect-letters.jpg",
       imageAlt: "Children crafting family keepsake cards together at a wooden table",
-      title: "Indirect Family Time Services",
+      title: "Indirect Services (Letterbox Contact)",
       summary:
-        "When direct face-to-face contact is not yet appropriate or possible, we facilitate and review letters, cards, photographs, gifts, and pre-approved digital updates.",
+        "When face-to-face family time is not appropriate or possible, our indirect contact (letterbox) service offers a safe, neutral way for children to stay in touch with parents and family members. We carefully review and pass on letters, cards, emails, photographs, gifts, and recorded messages in line with court orders or care plans, keeping addresses confidential and maintaining clear records for parents, local authorities, and the court.",
       bullets: [
-        "All exchanges sensitively reviewed to ensure age-appropriateness",
+        "All letters, cards, emails, photographs, gifts, and recorded messages carefully reviewed",
         "Aligned strictly with court orders and local authority care plans",
-        "Clear, reliable records maintained for every item exchanged",
-        "Farewell / Wish You Well keepsake sessions also available"
+        "Keeps residential addresses strictly confidential at all times",
+        "Clear, reliable records maintained for parents, local authorities, and the court"
       ],
-      ctaText: "Enquire About Indirect Contact",
-      ctaHref: "referrals.html?service=Indirect%20Family%20Time"
+      ctaText: "Enquire About Indirect Services",
+      ctaHref: "referrals.html?service=Indirect%20Services"
+    },
+    "farewell-sessions": {
+      category: "Family Time Services",
+      image: "assets/images/children-smiling.jpg",
+      imageAlt: "Calm, supportive environment for Farewell and Wish You Well sessions",
+      title: "Farewell and Wish You Well Sessions",
+      summary:
+        "Clarus House offers carefully planned and sensitively managed farewell and wish you well sessions, delivered by trained and experienced family workers. We understand how emotional these moments can be, so we create a calm, supportive environment where children and parents can share meaningful time together. Each session is thoughtfully prepared to include lasting keepsakes—such as letters to children, photographs, and shared activities—that both parents and children can keep, while ensuring every child’s emotional wellbeing remains the top priority.",
+      bullets: [
+        "Carefully planned and sensitively managed by trained, experienced family workers",
+        "Calm, supportive environment centred on each child’s emotional wellbeing",
+        "Lasting keepsakes prepared—including letters to children, photographs, and shared activities",
+        "Both parents and children receive meaningful keepsake memories to hold on to"
+      ],
+      ctaText: "Refer for a Farewell Session",
+      ctaHref: "referrals.html?service=Farewell%20and%20Wish%20You%20Well%20Sessions"
+    },
+    "room-hire": {
+      category: "Centre Facilities",
+      image: "assets/images/homely-room.jpg",
+      imageAlt: "Homely, confidential room hire space at Clarus House",
+      title: "Room Hire",
+      summary:
+        "Clarus House offers calm, homely, and confidential room hire for social workers, local authority teams, legal professionals, CAFCASS officers, and partner agencies needing a neutral space to meet with children and families. Each room is child-friendly, welcoming, and designed to support safe, comfortable conversations, with age-appropriate toys, seating, and basic refreshment facilities available. Suitable for professional meetings, assessments, direct work, or supported family sessions without full supervision, our spaces can be booked flexibly seven days a week to suit urgent and planned arrangements.",
+      bullets: [
+        "Calm, homely, confidential rooms for Social Workers, Local Authorities, CAFCASS & Legal Professionals",
+        "Child-friendly spaces with age-appropriate toys, comfortable seating, and refreshment facilities",
+        "Ideal for professional meetings, assessments, direct work, or supported sessions without full supervision",
+        "Flexible booking seven days a week (9am – 7pm) for urgent or planned arrangements"
+      ],
+      ctaText: "Book Room Hire",
+      ctaHref: "referrals.html?service=Room%20Hire"
     },
     "parenting-programmes": {
-      category: "Parenting Programmes & Capacity Building",
+      category: "Parenting Programmes, Interventions and Direct Work",
       image: "assets/images/reading-together.jpg",
       imageAlt: "Mother and child reading together on a cosy carpet",
-      title: "Structured Parenting Programmes & Bespoke Capacity Building",
+      title: "Structured Programmes and Bespoke Sessions",
       summary:
-        "Tailored programmes empowering parents to address safeguarding risks, strengthen parenting capacity, and provide clear, factual progress reports to the court, local authorities, and CAFCASS.",
+        "Clarus House delivers structured parenting programmes, targeted interventions, and direct work designed to empower parents and promote safe, positive outcomes for children.",
       bullets: [
-        "Core courses: Freedom Programme Training, Triple P Programme Training, Parent Independent Living Programme, Parent Skills Observations & Classes, and Parenting Outreach",
-        "Tailor-made to address alcohol & substance misuse, domestic abuse, mental health, and safeguarding concerns",
+        "Core courses: Freedom Programme Training, Triple P Programme Training, Independent Living Skills for Parents, Parenting Skills and Observations, Tailored Parenting Interventions and Direct Work Sessions, and Outreach Support",
+        "Tailor-made to address alcohol and substance misuse, domestic violence, mental health difficulties, learning disabilities, and other safeguarding concerns",
         "Adapted for neurodiverse parents (autism, ADHD, dyslexia, and sensory needs)",
-        "Factual completion & progress reports evidencing meaningful engagement for court"
+        "Factual completion & progress reports evidencing meaningful engagement for the court"
       ],
-      ctaText: "Refer for a Parenting Programme",
+      ctaText: "Refer for Parenting Programmes",
       ctaHref: "referrals.html?service=Parenting%20Programmes"
     },
     "neurodiversity-support": {
-      category: "Inclusive & Accessible Practice",
+      category: "Neurodiversity",
       image: "assets/images/neurodiversity-art.jpg",
       imageAlt: "Calm creative activity supporting neurodiverse parents and children",
       title: "Supporting Neurodiverse Parents",
       summary:
-        "We adapt our environment, communication, and pace for parents with autism, ADHD, dyslexia, and other neurodevelopmental differences so every parent feels respected, understood, and confident.",
+        "Clarus House is neurodiverse aware and recognises that parents with neurodiverse needs—including autism, ADHD, dyslexia, and other neurodevelopmental differences—often benefit from a more flexible, accessible approach to parenting support and skill development. We adapt our environment, communication, and pace to suit each parent’s sensory and learning style, ensuring sessions remain calm, clear, and easy to engage with. Through tailored guidance and practical, structured strategies, we accommodate neurodiversity to help parents build confidence, develop their parenting skills, and demonstrate their strengths in caring for their children safely.",
       bullets: [
         "Sensory-considerate rooms with calm lighting and clear predictable structure",
-        "Visual, step-by-step communication tailored to individual learning styles",
-        "Flexible pacing across family time, observations, and parenting programmes",
-        "Non-judgemental workers focused on highlighting strengths and practical strategies"
+        "Communication and pace adapted to each parent’s sensory and learning style",
+        "Practical, structured strategies across family time, observations, and parenting programmes",
+        "Non-judgemental workers helping parents build confidence and demonstrate parenting strengths safely"
       ],
-      ctaText: "Discuss Reasonable Adjustments",
-      ctaHref: "contact.html"
+      ctaText: "Refer for Neurodiverse Support",
+      ctaHref: "referrals.html?service=Neurodiverse%20Support"
     }
   };
 
@@ -345,13 +377,13 @@
       {
         badge: "Open 7 Days a Week • 9am – 7pm • Kettering, Northamptonshire",
         title: "Where Children Come First",
-        text: "Working with children and families to build a stronger foundation in a safe, homely, and welcoming environment.",
+        text: "Working with children and families to build positive relationships in a safe, homely, and welcoming environment.",
         bgIndex: 0
       },
       {
-        badge: "Tailored Parenting & Capacity Building",
+        badge: "Parenting Programmes, Interventions and Direct Work",
         title: "Empowering Parents, Evidencing Progress",
-        text: "Structured programmes—Freedom, Triple P, Independent Living & bespoke outreach—adapted for neurodiverse needs with clear court-ready progress reports.",
+        text: "Structured programmes and bespoke sessions — We deliver structured parenting interventions and bespoke direct sessions, including the Freedom Programme, Triple P, Independent Living Skills for Parents, tailored parenting sessions, and outreach support adapted for neurodiverse needs with clear court-ready progress reports.",
         bgIndex: 1
       },
       {
@@ -453,8 +485,8 @@
         cta: "Start Private Referral"
       },
       "parent:programmes": {
-        title: "Empowering Parenting Programmes",
-        desc: "Join Freedom Programme Training, Triple P, Parent Independent Living, or tailored 1-to-1 capacity building—with clear factual reports to evidence your progress.",
+        title: "Parenting Programmes, Interventions & Direct Work",
+        desc: "Join Freedom Programme Training, Triple P, Independent Living Skills for Parents, tailored parenting sessions, or Outreach Support—with clear factual reports to evidence your progress.",
         tags: ["Freedom Programme", "Triple P Training", "Progress Reporting"],
         refType: "private",
         service: "Parenting Programmes",
@@ -478,27 +510,27 @@
       },
       "professional:family-time": {
         title: "Court-Ready Family Time & Objective Reporting",
-        desc: "We partner with Social Workers, CAFCASS, and Solicitors to deliver supervised, community, hospital, and indirect family time with detailed, objective observation logs.",
+        desc: "We partner with Social Workers, CAFCASS, and Solicitors to deliver supervised, community, hospital, farewell, and indirect family time plus room hire with detailed, objective observation logs.",
         tags: ["Objective Court Reports", "Looked-After Children", "7 Days 9am–7pm"],
         refType: "la",
         service: "Supervised Family Time",
-        cta: "Submit Local Authority Referral"
+        cta: "Submit Professional Referral"
       },
       "professional:programmes": {
-        title: "Risk-Specific Capacity Building & Assessments",
-        desc: "Bespoke programmes addressing domestic abuse, alcohol/substance misuse, and mental health, paired with Parent Skills Observations and factual court progress reports.",
-        tags: ["CAFCASS & Court Ready", "Parent Skills Observations", "Bespoke Risk Work"],
+        title: "Parenting Programmes, Interventions & Direct Work",
+        desc: "Bespoke programmes addressing domestic violence, alcohol/substance misuse, mental health, and learning disabilities, paired with Parenting Skills and Observations and factual court progress reports.",
+        tags: ["CAFCASS & Court Ready", "Parenting Skills & Observations", "Bespoke Direct Work"],
         refType: "la",
         service: "Parenting Programmes",
-        cta: "Refer for Capacity Building"
+        cta: "Refer for Programmes"
       },
       "professional:neurodiverse": {
-        title: "Accessible Assessments for Neurodiverse Parents",
-        desc: "Reasonable adjustments embedded across assessments, contact, and parenting courses so outcomes fairly reflect a parent’s capacity without sensory barriers.",
-        tags: ["Autism / ADHD / Dyslexia", "Reasonable Adjustments", "Factual Reporting"],
+        title: "Supporting Neurodiverse Parents",
+        desc: "Clarus House is neurodiverse aware and adapts our environment, communication, and pace so parents with autism, ADHD, dyslexia, and neurodevelopmental differences can engage comfortably and demonstrate their parenting strengths safely.",
+        tags: ["Supporting Neurodiverse Parents", "Sensory-Considerate", "Factual Reporting"],
         refType: "la",
         service: "Neurodiverse Support",
-        cta: "Make Accessible Referral"
+        cta: "Refer for Neurodiverse Support"
       },
       "professional:logistics": {
         title: "DBS-Checked Transport & Monitored Handovers",
@@ -766,19 +798,128 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Copy to Clipboard, Animated Animal Friends & Scroll To Top
+     8. Copy to Clipboard, Natural Voice-Assisted Animal Friends & Scroll To Top
      ------------------------------------------------------------------------ */
   function initAnimalFriends() {
+    let voiceEnabled = true;
+    let currentAudio = null;
+    const hasSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+
+    function stopSpeaking() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if (hasSpeech) window.speechSynthesis.cancel();
+      document.querySelectorAll(".is-speaking").forEach((el) => el.classList.remove("is-speaking"));
+      document.querySelectorAll("[data-voice-stop]").forEach((btn) => {
+        btn.style.display = "none";
+      });
+    }
+
+    function speakText(text, activeBtn, audioSrc) {
+      if (!voiceEnabled || (!audioSrc && !text)) return;
+      stopSpeaking();
+
+      const clearState = () => {
+        if (activeBtn) activeBtn.classList.remove("is-speaking");
+        document.querySelectorAll("[data-voice-stop]").forEach((btn) => {
+          btn.style.display = "none";
+        });
+      };
+
+      if (activeBtn) activeBtn.classList.add("is-speaking");
+      document.querySelectorAll("[data-voice-stop]").forEach((btn) => {
+        btn.style.display = "inline-flex";
+      });
+
+      if (audioSrc) {
+        const audio = new Audio(audioSrc);
+        currentAudio = audio;
+        audio.onended = () => {
+          if (currentAudio === audio) currentAudio = null;
+          clearState();
+        };
+        audio.onerror = () => {
+          if (currentAudio === audio) currentAudio = null;
+          fallbackSpeak(text, clearState);
+        };
+        audio.play().catch(() => {
+          if (currentAudio === audio) currentAudio = null;
+          fallbackSpeak(text, clearState);
+        });
+        return;
+      }
+
+      fallbackSpeak(text, clearState);
+    }
+
+    function fallbackSpeak(text, clearState) {
+      if (!hasSpeech || !text) {
+        clearState();
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const friendly =
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en-gb")) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      if (friendly) utter.voice = friendly;
+      utter.lang = "en-GB";
+      utter.rate = 0.96;
+      utter.pitch = 1.06;
+      utter.onend = clearState;
+      utter.onerror = clearState;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Voice mute/unmute & replay controls
+    document.querySelectorAll("[data-voice-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        voiceEnabled = !voiceEnabled;
+        if (!voiceEnabled) stopSpeaking();
+        document.querySelectorAll("[data-voice-toggle]").forEach((b) => {
+          b.textContent = voiceEnabled ? "🔊 Voice On" : "🔇 Voice Muted";
+          b.setAttribute("aria-pressed", String(voiceEnabled));
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-voice-stop]").forEach((btn) => {
+      btn.addEventListener("click", stopSpeaking);
+    });
+
+    document.querySelectorAll("[data-voice-replay]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const speechEl = document.getElementById("kidsAnimalSpeech");
+        const activeCard = document.querySelector("[data-animal-card].active");
+        const text = (activeCard && activeCard.getAttribute("data-animal-msg")) || (speechEl && speechEl.textContent) || "";
+        const audioSrc = activeCard ? activeCard.getAttribute("data-animal-audio") : null;
+        if (!voiceEnabled) {
+          voiceEnabled = true;
+          document.querySelectorAll("[data-voice-toggle]").forEach((b) => {
+            b.textContent = "🔊 Voice On";
+            b.setAttribute("aria-pressed", "true");
+          });
+        }
+        speakText(text, activeCard, audioSrc);
+      });
+    });
+
     const cards = document.querySelectorAll("[data-animal-card]");
     const speechEl = document.getElementById("kidsAnimalSpeech");
     if (cards.length && speechEl) {
       cards.forEach((card) => {
-        const activate = () => {
+        const previewOnly = () => {
           cards.forEach((c) => c.classList.toggle("active", c === card));
           speechEl.textContent = card.getAttribute("data-animal-msg") || "";
         };
-        card.addEventListener("click", activate);
-        card.addEventListener("mouseenter", activate);
+        card.addEventListener("mouseenter", previewOnly);
+        card.addEventListener("click", () => {
+          previewOnly();
+          speakText(card.getAttribute("data-animal-msg") || "", card, card.getAttribute("data-animal-audio"));
+        });
       });
     }
 
@@ -786,12 +927,15 @@
     const footerQuote = document.getElementById("footerAnimalQuote");
     if (footerBtns.length && footerQuote) {
       footerBtns.forEach((btn) => {
-        const activate = () => {
+        const previewFooter = () => {
           footerBtns.forEach((b) => b.classList.toggle("active", b === btn));
           footerQuote.textContent = btn.getAttribute("data-footer-msg") || "";
         };
-        btn.addEventListener("click", activate);
-        btn.addEventListener("mouseenter", activate);
+        btn.addEventListener("mouseenter", previewFooter);
+        btn.addEventListener("click", () => {
+          previewFooter();
+          speakText(btn.getAttribute("data-footer-msg") || "", btn, btn.getAttribute("data-animal-audio"));
+        });
       });
     }
   }
