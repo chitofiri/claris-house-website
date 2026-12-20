@@ -1701,6 +1701,26 @@ textarea.form-control {
   animation: fadeSlideDown 0.25s var(--ease);
 }
 
+.form-status.is-sending {
+  border-left-color: var(--clarus-blue);
+  background: var(--clarus-blue-soft);
+}
+
+.form-status.is-success {
+  border-left-color: #2f8f63;
+  background: #effaf4;
+}
+
+.form-status.is-error {
+  border-left-color: #c96a2b;
+  background: #fff6ee;
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
 /* Referral Tab Switcher */
 .tab-switcher {
   display: inline-flex;

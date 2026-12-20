@@ -6,6 +6,10 @@
   "use strict";
 
   const STORAGE_KEY = "clarus_comfort_prefs_v1";
+  const BUSINESS_EMAIL = "family@clarushouse.co.uk";
+  // Direct form-to-email AJAX endpoint (no mail app needed).
+  // After hosting live, the first submission sends a one-time activation link to family@clarushouse.co.uk.
+  const FORM_ENDPOINT = `https://formsubmit.co/ajax/${BUSINESS_EMAIL}`;
 
   const SERVICE_DETAILS = {
     "supervised-family-time": {
@@ -724,41 +728,129 @@
     }
   }
 
+  function formatFieldLabel(key) {
+    const labels = {
+      referral_type: "Referral Type",
+      referrer_name: "Referrer Name & Role",
+      organisation: "Local Authority / Organisation",
+      name: "Full Name",
+      phone: "Telephone",
+      email: "Email Address",
+      service: "Requested Service",
+      proceeding_stage: "Proceeding Stage",
+      neurodiverse_preferences: "Sensory / Communication Preferences",
+      preferred_days: "Preferred Days",
+      message: "Message / Referral Summary"
+    };
+    return labels[key] || key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
   function initForms() {
     document.querySelectorAll("form[data-clarus-form]").forEach((form) => {
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!form.checkValidity()) {
           form.reportValidity();
           return;
         }
+
         const formData = new FormData(form);
-        const name = formData.get("name") || formData.get("referrer_name") || "there";
-        const kind = form.getAttribute("data-clarus-form");
-        const statusBox = form.querySelector(".form-status");
-
-        const subject = encodeURIComponent(
-          kind === "referral"
-            ? `Clarus House Referral Enquiry from ${name}`
-            : `Clarus House Website Enquiry from ${name}`
-        );
-        const lines = [];
-        formData.forEach((val, key) => {
-          if (String(val).trim()) lines.push(`${key}: ${val}`);
-        });
-        const mailtoLink = `mailto:family@clarushouse.co.uk?subject=${subject}&body=${encodeURIComponent(lines.join("\n"))}`;
-
-        if (statusBox) {
-          statusBox.innerHTML = `
-            <strong>Thank you, ${escapeHtml(String(name))}.</strong> Your details are ready to send securely to our Kettering team.
-            <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;">
-              <a class="btn btn-blue btn-sm" href="${mailtoLink}">Open in Email App (family@clarushouse.co.uk)</a>
-              <a class="btn btn-outline btn-sm" href="tel:01536648600">Call 01536 648 600</a>
-            </div>
-          `;
-          statusBox.classList.add("show");
+        // Silent honeypot spam guard
+        if (String(formData.get("_honey") || "").trim()) {
+          return;
         }
-        showToast("Enquiry prepared! You can send directly via email or call 01536 648 600.");
+
+        const statusBox = form.querySelector(".form-status");
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn ? submitBtn.textContent : "";
+        const name = String(formData.get("name") || formData.get("referrer_name") || "there").trim();
+        const email = String(formData.get("email") || "").trim();
+        const kind = form.getAttribute("data-clarus-form");
+        const refType = String(formData.get("referral_type") || "").trim();
+
+        const subject =
+          kind === "referral"
+            ? `Clarus House ${refType || "Referral"} from ${name}`
+            : `Clarus House Website Enquiry from ${name}`;
+
+        const payload = {
+          _subject: subject,
+          _template: "table",
+          _captcha: "false",
+          _honey: ""
+        };
+        if (email) {
+          payload._replyto = email;
+        }
+
+        formData.forEach((val, key) => {
+          if (key.startsWith("_")) return;
+          const clean = String(val).trim();
+          if (clean) payload[formatFieldLabel(key)] = clean;
+        });
+
+        const showStatus = (html, stateClass) => {
+          if (!statusBox) return;
+          statusBox.classList.remove("is-sending", "is-error", "is-success");
+          if (stateClass) statusBox.classList.add(stateClass);
+          statusBox.innerHTML = html;
+          statusBox.classList.add("show");
+        };
+
+        if (window.location.protocol === "file:") {
+          showStatus(
+            `<strong>Preview Mode:</strong> Direct email sending requires the website to be hosted online (http/https). Once uploaded to your live domain, this form will send straight to <strong>${BUSINESS_EMAIL}</strong> without opening an email app.
+             <div style="margin-top:8px;font-size:0.9rem;font-weight:500;">In the meantime, you can reach us on <a href="tel:01536648600" style="color:var(--clarus-blue);font-weight:700;">01536 648 600</a> or <strong>${BUSINESS_EMAIL}</strong>.</div>`,
+            "is-error"
+          );
+          showToast("Direct sending activates once the website is hosted online.");
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending securely…";
+        }
+        showStatus("<strong>Sending your message directly to Clarus House…</strong> Please wait a moment.", "is-sending");
+
+        try {
+          const response = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json().catch(() => ({}));
+          const ok = response.ok && result.success !== "false" && result.success !== false;
+
+          if (!ok) {
+            const msg = result.message || "We could not send your message just now.";
+            throw new Error(msg);
+          }
+
+          form.reset();
+          showStatus(
+            `<strong>Thank you, ${escapeHtml(name)}!</strong> Your ${kind === "referral" ? "referral" : "message"} has been sent directly to our team at <strong>${BUSINESS_EMAIL}</strong>.
+             <div style="margin-top:8px;font-size:0.9rem;font-weight:500;">We will be in touch as soon as possible. For urgent enquiries, call <a href="tel:01536648600" style="color:var(--clarus-blue);font-weight:700;">01536 648 600</a> (Mon–Sun, 9am–7pm).</div>`,
+            "is-success"
+          );
+          showToast("Sent directly to Clarus House — thank you!");
+        } catch (err) {
+          showStatus(
+            `<strong>Sorry, we could not send that right now.</strong> ${escapeHtml(err && err.message ? err.message : "Please check your internet connection and try again.")}
+             <div style="margin-top:8px;font-size:0.9rem;font-weight:500;">You can also call us directly on <a href="tel:01536648600" style="color:var(--clarus-blue);font-weight:700;">01536 648 600</a> or email <strong>${BUSINESS_EMAIL}</strong>.</div>`,
+            "is-error"
+          );
+          showToast("Could not send — please try again or call 01536 648 600.");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+        }
       });
     });
   }
