@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <style>
+    @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.1); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.12); } }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.4s infinite ease-in-out; }
+    .body-group { transform-box: fill-box; transform-origin: center; animation: bounce 3.2s infinite ease-in-out; }
+    .leaf { transform-box: fill-box; transform-origin: 20% 80%; animation: wiggle 2.8s infinite ease-in-out; }
+    .star { transform-box: fill-box; transform-origin: center; animation: twinkle 3.1s infinite ease-in-out; }
+  </style>
+  <rect width="220" height="220" rx="110" fill="#FBF2E6"/>
+  <circle cx="110" cy="110" r="94" fill="#EDF4FB" opacity="0.62"/>
+  <!-- Sparkles -->
+  <path class="star" d="M46 58L49 64L55 67L49 70L46 76L43 70L37 67L43 64Z" fill="#E8AA2A"/>
+  <circle class="star" style="animation-delay:1.1s" cx="174" cy="60" r="5" fill="#7FB88A" opacity="0.75"/>
+  <g class="body-group">
+    <!-- Spiky warm chestnut quill silhouette -->
+    <path d="M52 122 C44 102 52 86 64 78 C66 64 80 54 94 56 C100 44 120 44 126 56 C140 54 154 64 156 78 C168 86 176 102 168 122 C178 134 176 154 166 164 C156 176 64 176 54 164 C44 154 42 134 52 122 Z" fill="#7A5236"/>
+    <!-- Highlight quill tufts -->
+    <path d="M68 86 L78 66 L88 82 L102 58 L112 78 L124 58 L134 82 L146 66 L154 88" fill="#8E6242" stroke="#6B4429" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Little paws -->
+    <ellipse cx="78" cy="178" rx="12" ry="9" fill="#EED4B8"/>
+    <ellipse cx="142" cy="178" rx="12" ry="9" fill="#EED4B8"/>
+    <!-- Soft tummy -->
+    <ellipse cx="110" cy="154" rx="44" ry="34" fill="#F2DCC4"/>
+    <!-- Cozy Clarus-blue scarf -->
+    <path d="M74 134 C88 144 132 144 146 134 C144 146 134 152 110 152 C86 152 76 146 74 134 Z" fill="#00549E"/>
+    <rect x="82" y="143" width="13" height="22" rx="5" fill="#00549E"/>
+    <rect x="82" y="156" width="13" height="4.5" fill="#E8AA2A"/>
+    <!-- Cute round ears -->
+    <circle cx="72" cy="86" r="12" fill="#EED4B8" stroke="#C8A27F" stroke-width="2"/>
+    <circle cx="72" cy="86" r="6" fill="#F3A683" opacity="0.65"/>
+    <circle cx="148" cy="86" r="12" fill="#EED4B8" stroke="#C8A27F" stroke-width="2"/>
+    <circle cx="148" cy="86" r="6" fill="#F3A683" opacity="0.65"/>
+    <!-- Face -->
+    <ellipse cx="110" cy="112" rx="42" ry="32" fill="#F8E7D3"/>
+    <!-- Rosy cheeks -->
+    <circle cx="80" cy="118" r="8" fill="#F3A683" opacity="0.58"/>
+    <circle cx="140" cy="118" r="8" fill="#F3A683" opacity="0.58"/>
+    <!-- Eyes -->
+    <circle class="eye" cx="93" cy="106" r="5.2" fill="#10253F"/>
+    <circle class="eye" cx="127" cy="106" r="5.2" fill="#10253F"/>
+    <circle cx="95" cy="104" r="1.8" fill="#FFFFFF"/>
+    <circle cx="129" cy="104" r="1.8" fill="#FFFFFF"/>
+    <!-- Button nose & sweet smile -->
+    <ellipse cx="110" cy="117" rx="7" ry="5" fill="#3B271A"/>
+    <ellipse cx="108" cy="115.5" rx="2" ry="1.2" fill="#FFFFFF" opacity="0.7"/>
+    <path d="M101 124 C105 129 115 129 119 124" stroke="#10253F" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Little autumn leaf tucked near ear -->
+    <g class="leaf">
+      <path d="M142 66 C154 52 168 56 168 68 C158 76 146 74 142 66 Z" fill="#6BB06D"/>
+      <path d="M144 66 C152 64 159 64 166 67" stroke="#3D7A41" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

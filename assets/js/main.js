@@ -168,6 +168,22 @@
       ctaText: "Book Room Hire",
       ctaHref: "referrals.html?service=Room%20Hire"
     },
+    "respite-support": {
+      category: "Flexible Respite Support",
+      image: "assets/images/parenting-park.jpg",
+      imageAlt: "Child enjoying safe, fun Flexible Respite Support outdoors",
+      title: "Flexible Respite Support",
+      summary:
+        "Clarus House offers calm, reliable respite support for all foster carers, regardless of a child’s needs, as well as for parents caring for children with additional needs. Having a trusted, planned break helps carers and parents recharge while knowing their child is safe, understood, and well cared for. Delivered by experienced, neurodiverse-aware staff, each respite session can take place at our warm, sensory-considerate house, in the family’s own home, or out in the community. Every session is tailored to the individual child’s routines, communication style, and comfort needs. Whether it is a few hours during the day, after school, or at weekends, we focus on creating positive, engaging experiences that support each child’s wellbeing while giving foster carers and parents peace of mind. Operating 7 days a week, our flexible respite service can be arranged on a regular or ad-hoc basis in partnership with families, foster carers, and local authorities.",
+      bullets: [
+        "Safe, fun breaks and adventures—at Clarus House, at home, or out and about!",
+        "Available for all foster carers regardless of a child’s needs, and parents caring for children with additional needs",
+        "Delivered by experienced, neurodiverse-aware staff tailored to routines, communication style, and comfort needs",
+        "Regular or ad-hoc daytime, after-school, or weekend sessions 7 days a week (9am – 7pm)"
+      ],
+      ctaText: "Refer for Respite Support",
+      ctaHref: "referrals.html?service=Flexible%20Respite%20Support"
+    },
     "parenting-programmes": {
       category: "Parenting Programmes, Interventions and Direct Work",
       image: "assets/images/reading-together.jpg",
@@ -190,12 +206,12 @@
       imageAlt: "Calm creative activity supporting neurodiverse parents and children",
       title: "Supporting Neurodiverse Parents",
       summary:
-        "Clarus House is neurodiverse aware and recognises that parents with neurodiverse needs—including autism, ADHD, dyslexia, and other neurodevelopmental differences—often benefit from a more flexible, accessible approach to parenting support and skill development. We adapt our environment, communication, and pace to suit each parent’s sensory and learning style, ensuring sessions remain calm, clear, and easy to engage with. Through tailored guidance and practical, structured strategies, we accommodate neurodiversity to help parents build confidence, develop their parenting skills, and demonstrate their strengths in caring for their children safely.",
+        "At Clarus House, we have a specialist service accepting both professional referrals and self-referrals for parents with neurodiverse needs, including autism, ADHD, dyslexia, and other neurodevelopmental differences. We understand that standard parenting approaches and assessments do not always reflect how neurodiverse parents learn, process information, or communicate. We welcome referrals for specialist parenting support and tailored work designed to build parenting capacity. Our team adapts the environment, communication methods, and pace of sessions to match each parent’s sensory profile and learning style. By providing clear, structured, and practical interventions, we enable parents to develop their skills, build confidence, and demonstrate their ability to care for their children safely. If you are a professional looking to make a referral, or a neurodiverse parent wishing to self-refer for specialist parenting support, assessments, or targeted capacity-building work, please get in touch with our team to discuss your needs and how we can accommodate them.",
       bullets: [
-        "Sensory-considerate rooms with calm lighting and clear predictable structure",
-        "Communication and pace adapted to each parent’s sensory and learning style",
-        "Practical, structured strategies across family time, observations, and parenting programmes",
-        "Non-judgemental workers helping parents build confidence and demonstrate parenting strengths safely"
+        "Specialist service accepting both professional referrals and self-referrals",
+        "Tailored for autism, ADHD, dyslexia, and other neurodevelopmental differences",
+        "Environment, communication methods, and pace adapted to each parent’s sensory profile and learning style",
+        "Clear, structured, practical interventions and targeted capacity-building work"
       ],
       ctaText: "Refer for Neurodiverse Support",
       ctaHref: "referrals.html?service=Neurodiverse%20Support"
@@ -493,12 +509,12 @@
         cta: "Enquire About Programmes"
       },
       "parent:neurodiverse": {
-        title: "Neurodiverse-Friendly Support & Pacing",
-        desc: "We adapt our rooms, sensory environment, communication, and session pace for parents with autism, ADHD, or dyslexia so you can show your parenting strengths comfortably.",
-        tags: ["Sensory-Considerate", "Tailored Communication", "Non-Judgemental"],
+        title: "Supporting Neurodiverse Parents & Respite Support",
+        desc: "Our specialist service accepts self-referrals and professional referrals, adapting environment, communication, and pace for autism, ADHD, or dyslexia—alongside Flexible Respite Support for parents caring for children with additional needs.",
+        tags: ["Sensory-Considerate", "Flexible Respite Support", "Non-Judgemental"],
         refType: "private",
         service: "Neurodiverse Support",
-        cta: "Request Adapted Support"
+        cta: "Refer for Neurodiverse Support"
       },
       "parent:logistics": {
         title: "Stress-Free Handovers & Transportation",
@@ -509,9 +525,9 @@
         cta: "Arrange Handover / Transport"
       },
       "professional:family-time": {
-        title: "Court-Ready Family Time & Objective Reporting",
-        desc: "We partner with Social Workers, CAFCASS, and Solicitors to deliver supervised, community, hospital, farewell, and indirect family time plus room hire with detailed, objective observation logs.",
-        tags: ["Objective Court Reports", "Looked-After Children", "7 Days 9am–7pm"],
+        title: "Court-Ready Family Time & Flexible Respite Support",
+        desc: "We partner with Social Workers, CAFCASS, and Solicitors to deliver supervised, community, hospital, farewell, and indirect family time, Flexible Respite Support for foster carers and parents, plus room hire with detailed, objective observation logs.",
+        tags: ["Objective Court Reports", "Flexible Respite Support", "7 Days 9am–7pm"],
         refType: "la",
         service: "Supervised Family Time",
         cta: "Submit Professional Referral"
@@ -526,7 +542,7 @@
       },
       "professional:neurodiverse": {
         title: "Supporting Neurodiverse Parents",
-        desc: "Clarus House is neurodiverse aware and adapts our environment, communication, and pace so parents with autism, ADHD, dyslexia, and neurodevelopmental differences can engage comfortably and demonstrate their parenting strengths safely.",
+        desc: "A specialist service accepting professional referrals and self-referrals, adapting our environment, communication methods, and pace for autism, ADHD, dyslexia, and neurodevelopmental differences alongside targeted capacity-building work.",
         tags: ["Supporting Neurodiverse Parents", "Sensory-Considerate", "Factual Reporting"],
         refType: "la",
         service: "Neurodiverse Support",
